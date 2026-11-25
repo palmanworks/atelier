@@ -1,0 +1,73 @@
+---
+// src/pages/policy.astro
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<BaseLayout
+  title="Privacy & Site Policy | Atelier Knit"
+  description="本サイトの著作権、掲載内容の取り扱い、免責事項およびプライバシーポリシー。"
+>
+  <article class="max-w-3xl mx-auto px-4 py-16 space-y-12">
+    <!-- ページ見出し -->
+    <header class="space-y-3 border-b border-base-300 pb-8">
+      <p class="text-xs tracking-widest uppercase opacity-60">Site Policy</p>
+      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">
+        サイトポリシー・免責事項
+      </h1>
+      <p class="text-sm leading-relaxed opacity-75">
+        最終更新日：2026年11月
+      </p>
+    </header>
+
+    <!-- 著作権・画像と文章の取り扱い -->
+    <section class="space-y-4 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg font-semibold">1. 著作権と掲載物の取り扱い</h2>
+      <p class="opacity-90">
+        本サイトに掲載されている文章、写真、図解、編み方メモなどのコンテンツの著作権は、
+        特段の記載がない限りサイト運営者に帰属します。
+      </p>
+      <p class="opacity-90">
+        個人の学習や参考の範囲を超えて、無断で転載・再配布・商用利用を行うことはご遠慮ください。
+        引用を行う際は、出典元ページのURLを明記し、引用の範囲を守ってください。
+      </p>
+    </section>
+
+    <!-- 免責事項 -->
+    <section class="space-y-4 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg font-semibold">2. 免責事項</h2>
+      <p class="opacity-90">
+        本サイトに掲載する技術情報や編み方・数値の記録については、可能な限り正確な内容を心がけていますが、
+        その完全性や有用性、安全性を保証するものではありません。
+      </p>
+      <p class="opacity-90">
+        本サイトの情報を参考に制作・作業を行った際に生じた損害やトラブル等について、
+        運営者は一切の責任を負いかねます。ご自身の判断と責任のもとでお楽しみください。
+      </p>
+    </section>
+
+    <!-- プライバシー・外部リンク -->
+    <section class="space-y-4 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg font-semibold">3. プライバシー・外部サービスについて</h2>
+      <p class="opacity-90">
+        本サイトからリンクやバナーなどによって他のサイトへ移動した場合、移動先サイトで提供される情報、
+        サービス等について一切の責任を負いません。
+      </p>
+      <p class="opacity-90">
+        ※アクセス解析ツールやお問い合わせフォーム等を導入する場合は、使用するサービスの名称や
+        Cookie等の扱いについて本項目に追記してください。
+      </p>
+    </section>
+
+    <!-- トップページ・各セクションへの戻りリンク -->
+    <nav
+      aria-label="ページ内戻りナビゲーション"
+      class="pt-8 border-t border-base-300 flex flex-wrap items-center gap-6 text-sm"
+    >
+      <a href={base} class="underline hover:opacity-75">← トップページへ戻る</a>
+      <a href={`${base}#gallery`} class="underline hover:opacity-75">Gallery を見る</a>
+      <a href={`${base}#wip`} class="underline hover:opacity-75">Work in Progress を見る</a>
+    </nav>
+  </article>
+</BaseLayout>

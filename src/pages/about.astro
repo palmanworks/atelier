@@ -1,0 +1,74 @@
+---
+// src/pages/about.astro
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<BaseLayout
+  title="About | Atelier Knit"
+  description="ニットデザイン専門学校での学びと、編物作品・制作過程・技術記録について。"
+>
+  <article class="max-w-3xl mx-auto px-4 py-16 space-y-12">
+    <!-- ページ見出し -->
+    <header class="space-y-3 border-b border-base-300 pb-8">
+      <p class="text-xs tracking-widest uppercase opacity-60">About</p>
+      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">
+        編物の構造と手触りを、じっくり記録する場所
+      </h1>
+      <p class="text-sm sm:text-base leading-relaxed opacity-85">
+        かつてニットデザイン専門学校で編物全般を学んだ経験を軸に、完成した作品の記録、
+        制作途中の試行錯誤、そして組織やゲージなどの技術的なメモをまとめています。
+      </p>
+    </header>
+
+    <!-- 背景・編物との関わり -->
+    <section class="space-y-4 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg font-semibold">背景とスタンス</h2>
+      <p class="opacity-90">
+        専門学校では、手編み・機械編みの基礎から、糸の特性、編地組織の設計、パターンや
+        シルエットの考え方まで幅広く研究しました。完成した見栄えだけでなく、「なぜその目数や
+        段数にしたのか」「どの糸のどの性質が効いているのか」といった裏側の設計を大切にしています。
+      </p>
+      <p class="opacity-90">
+        現在は自分のペースで制作を続けながら、実際に手を動かして確かめた編み方の工夫や、
+        失敗や調整の記録も隠さず残しています。
+      </p>
+    </section>
+
+    <!-- サイトで扱っていること -->
+    <section class="space-y-4 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-lg font-semibold">このサイトで書いていること</h2>
+      <ul class="list-disc pl-5 space-y-2 opacity-90">
+        <li>
+          <strong>Gallery / Pickup：</strong>制作した作品の写真と、使用糸や構成のポイント。
+        </li>
+        <li>
+          <strong>Work in Progress：</strong>編み途中のスワッチや減目・拾い目などの調整記録。
+        </li>
+        <li>
+          <strong>Technical Notes：</strong>ゲージ換算、組織の違い、糸の撚りや収縮率、仕立て方の工夫など、少し踏み込んだ技術記事。
+        </li>
+      </ul>
+    </section>
+
+    <!-- 制作環境・メモ -->
+    <section class="rounded-xl border border-base-300 bg-base-200/40 p-6 space-y-2 text-sm leading-relaxed">
+      <h2 class="text-base font-semibold">メモ</h2>
+      <p class="opacity-85">
+        掲載しているゲージや数値、編み方の工夫は、すべて個人の制作環境・使用糸に基づく一例です。
+        同じ糸や針号数であっても、編み手のテンションや環境によって仕上がりは変わります。
+      </p>
+    </section>
+
+    <!-- トップページ・各セクションへの戻りリンク -->
+    <nav
+      aria-label="ページ内戻りナビゲーション"
+      class="pt-8 border-t border-base-300 flex flex-wrap items-center gap-6 text-sm"
+    >
+      <a href={base} class="underline hover:opacity-75">← トップページへ戻る</a>
+      <a href={`${base}#gallery`} class="underline hover:opacity-75">Gallery を見る</a>
+      <a href={`${base}#wip`} class="underline hover:opacity-75">Work in Progress を見る</a>
+    </nav>
+  </article>
+</BaseLayout>

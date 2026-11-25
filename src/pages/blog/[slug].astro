@@ -1,34 +1,81 @@
 ---
-import { CollectionEntry, getCollection } from "astro:content";
-import { BlogSchema } from "../../content/config";
-import PostLayout from "../../layouts/PostLayout.astro";
-import createSlug from "../../lib/createSlug"
+// src/pages/blog/[slug].astro
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
-  const postEntries = await getCollection("blog");
-  return postEntries.map((entry) => ({
-    params: { slug: createSlug(entry.data.title, entry.slug) },
-    props: { entry },
+  const posts = await getCollection("blog");
+  return posts.map((post: any) => ({
+    params: { slug: post.slug },
+    props: { post },
   }));
 }
 
 interface Props {
-  entry: CollectionEntry<"blog">;
+  post: any;
 }
 
-const { entry } = Astro.props;
-const post: BlogSchema = entry.data;
-const { Content } = await entry.render();
+const { post } = Astro.props;
+const { Content } = await post.render();
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
+const heroSrc = post.data.heroImage
+  ? String(post.data.heroImage).startsWith("/")
+    ? `${base}${String(post.data.heroImage).slice(1)}`
+    : String(post.data.heroImage)
+  : null;
 ---
 
-<PostLayout
-  title={post.title}
-  description={post.description}
-  pubDate={post.pubDate}
-  heroImage={post.heroImage}
-  updatedDate={post.updatedDate}
-  badge={post.badge}
-  tags={post.tags}
+<BaseLayout
+  title={`${post.data.title} | Atelier Knit`}
+  description={post.data.description ?? ""}
 >
-  <Content />
-</PostLayout>
+  <article class="max-w-3xl mx-auto px-4 py-14">
+    <!-- 記事ヘッダー -->
+    <header class="space-y-4 border-b border-base-300 pb-8 mb-10">
+      {post.data.pubDate && (
+        <p class="text-xs opacity-65">
+          {new Date(post.data.pubDate).toLocaleDateString("ja-JP")}
+        </p>
+      )}
+      <h1 class="text-2xl sm:text-3xl font-bold leading-snug">
+        {post.data.title}
+      </h1>
+      {post.data.description && (
+        <p class="text-sm sm:text-base opacity-80 leading-relaxed">
+          {post.data.description}
+        </p>
+      )}
+      {heroSrc && (
+        <div class="pt-2 overflow-hidden rounded-xl bg-base-200">
+          <img
+            src={heroSrc}
+            alt={post.data.title}
+            class="w-full max-h-[460px] object-cover"
+          />
+        </div>
+      )}
+    </header>
+
+    <!-- 技術記事の本文 -->
+    <div class="prose prose-sm sm:prose-base max-w-none leading-relaxed">
+      <Content />
+    </div>
+
+    <!-- 記事末尾の戻りリンク -->
+    <nav
+      aria-label="記事ページからの戻りナビゲーション"
+      class="mt-14 pt-8 border-t border-base-300 flex flex-wrap items-center gap-6 text-sm"
+    >
+      <a href={`${base}#notes`} class="underline hover:opacity-75">
+        ← Technical Notes 一覧へ戻る
+      </a>
+      <a href={`${base}#gallery`} class="underline hover:opacity-75">
+        Gallery を見る
+      </a>
+      <a href={base} class="underline hover:opacity-75">
+        トップページへ戻る
+      </a>
+    </nav>
+  </article>
+</BaseLayout>

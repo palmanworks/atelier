@@ -1,41 +1,75 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import SideBar from "../components/SideBar.astro";
-import { ViewTransitions } from "astro:transitions";
-
-import { SITE_TITLE, SITE_DESCRIPTION, TRANSITION_API } from "../config";
+// src/layouts/BaseLayout.astro
+interface Props {
+  title?: string;
+  description?: string;
+}
 
 const {
-  image,
-  title = SITE_TITLE,
-  description = SITE_DESCRIPTION,
-  includeSidebar = true,
-  sideBarActiveItemID,
-  ogType,
+  title = "Atelier Knit",
+  description = "編物作品・制作過程・技術記録をまとめた個人サイトです。",
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <!doctype html>
-<html lang="en" data-theme="lofi">
+<html lang="ja" class="scroll-smooth">
   <head>
-    <BaseHead title={title} description={description} image={image} , ogType={ogType} />
-    {TRANSITION_API && <ViewTransitions />}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
   </head>
-  <body>
-    <div class="bg-base-100 drawer lg:drawer-open">
-      <input id="my-drawer" type="checkbox" class="drawer-toggle" />
-      <div class="drawer-content bg-base-100">
-        <Header title={SITE_TITLE} />
-        <div class="md:flex md:justify-center">
-          <main class="p-6 pt-10 lg:max-w-[900px] max-w-[100vw]">
-            <slot />
-          </main>
-        </div>
-        <Footer />
+  <body class="bg-base-100 text-base-content antialiased">
+    <!-- 固定ヘッダー（サイドメニューは廃止） -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-base-100/90 backdrop-blur border-b border-base-300">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+        <a href={base} class="font-semibold tracking-wide shrink-0">
+          ATELIER / KNIT
+        </a>
+
+        <nav aria-label="メインナビゲーション" class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm overflow-x-auto">
+          <a href={`${base}#gallery`} class="hover:opacity-70 whitespace-nowrap">Gallery</a>
+          <a href={`${base}#pickup`} class="hover:opacity-70 whitespace-nowrap">Pickup</a>
+          <a href={`${base}#wip`} class="hover:opacity-70 whitespace-nowrap">WIP</a>
+          <a href={`${base}#notes`} class="hover:opacity-70 whitespace-nowrap">Tech Notes</a>
+          <a href={`${base}about`} class="hover:opacity-70 whitespace-nowrap">About</a>
+        </nav>
       </div>
-      {includeSidebar && <SideBar sideBarActiveItemID={sideBarActiveItemID} />}
-    </div>
+    </header>
+
+    <!-- 固定ヘッダー分の余白を確保 -->
+    <main class="pt-16">
+      <slot />
+    </main>
+
+    <!-- フッター（About要約・リンク・コピーライト） -->
+    <footer class="border-t border-base-300 bg-base-200/50 mt-24">
+      <div class="max-w-5xl mx-auto px-4 py-12 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <div class="space-y-1.5 max-w-xl">
+            <p class="text-sm font-semibold">About</p>
+            <p class="text-xs leading-relaxed opacity-80">
+              ニットデザイン専門学校で編物全般を学んだ経験を活かした個人制作サイトです。
+              完成品の記録や制作過程、編み組織・ゲージなどの技術メモをまとめています。
+            </p>
+          </div>
+
+          <nav aria-label="フッターナビゲーション" class="flex flex-wrap items-center gap-5 text-sm shrink-0">
+            <a href={base} class="hover:underline">Top</a>
+            <a href={`${base}#gallery`} class="hover:underline">Gallery</a>
+            <a href={`${base}#wip`} class="hover:underline">Work in Progress</a>
+            <a href={`${base}about`} class="hover:underline">About</a>
+            <a href={`${base}policy`} class="hover:underline">Privacy / Policy</a>
+          </nav>
+        </div>
+
+        <div class="pt-6 border-t border-base-300/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs opacity-70">
+          <p>&copy; {new Date().getFullYear()} Atelier Knit. All rights reserved.</p>
+          <p>Built with Astro</p>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

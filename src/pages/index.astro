@@ -1,78 +1,254 @@
 ---
+// src/pages/index.astro
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HorizontalCard from "../components/HorizontalCard.astro";
 import { getCollection } from "astro:content";
-import createSlug from "../lib/createSlug"
 
-const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
-const last_posts = posts.slice(0, 3);
+// 2. ギャラリー写真（横3 × 縦4 = 12枚 / public/images/gallery/ に配置）
+const galleryImages = Array.from({ length: 12 }, (_, i) => ({
+  src: `${base}images/gallery/work-${String(i + 1).padStart(2, "0")}.jpg`,
+  alt: `作品ギャラリー ${i + 1}`,
+}));
+
+// 4. ワーク・途中経過（横3枚 / public/images/wip/ に配置）
+const wipItems = [
+  {
+    src: `${base}images/wip/wip-01.jpg`,
+    title: "身頃・脇の減目調整中",
+    yarn: "ウール100% 並太 / 6号針",
+    note: "ゲージを測り直して、袖ぐりカーブの段数を2段増やしています。脇下のつっぱり感をなくすための調整です。",
+  },
+  {
+    src: `${base}images/wip/wip-02.jpg`,
+    title: "模様編みのスワッチ検証",
+    yarn: "アルパカ混 / 5号針",
+    note: "裏目の引き返し具合で斜行が出やすいため、テンションを揃えて編地をテスト中。",
+  },
+  {
+    src: `${base}images/wip/wip-03.jpg`,
+    title: "襟ぐりの拾い目テスト",
+    yarn: "メリノ細糸2本取り / 4号針",
+    note: "目数比率を調整して、縁取りの浮きや引きつれが出ないか確認しています。",
+  },
+];
+
+// 5. 技術ブログ（既存の blog コレクションから最新3件を取得）
+// ※ Astrofy のスキーマに合わせて pubDate / heroImage / description 等のフィールド名を確認してください
+const posts = (await getCollection("blog"))
+  .sort((a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf())
+  .slice(0, 3);
 ---
 
-<BaseLayout sideBarActiveItemID="home">
-  <div class="pb-12 mt-5">
-    <div class="text-xl py-1">Hey there 👋</div>
-    <div class="text-5xl font-bold">I'm Manuel Ernesto</div>
-    <div class="text-3xl py-3 font-bold">Software Engineer and Entrepreneur</div>
-    <div class="py-2">
-      <text class="text-lg">
-        This is <b>Astrofy</b> a free and open-source template for your Personal Portfolio Website built with Astro and TailwindCSS.
-        Create in minutes a website with Blog, CV, Project Section, Store and RSS Feed. I hope you find
-        it useful!
-      </text>
-    </div>
-    <div class="mt-8">
-      <a class="btn" href="https://twitter.com/manuelernestog" target="_blank"> Let's connect!</a>
-      <a href="https://github.com/manuelernestog/astrofy" target="_blank" class="btn btn-outline ml-5">
-        Get This template
+<BaseLayout
+  title="Atelier Knit | 編物作品と技術記録"
+  description="ニットデザイン専門学校での学びを活かした編物ギャラリー、制作途中の記録、技術ブログ。"
+>
+  <!-- 1. 一面大きな写真 + スクロールボタン -->
+  <section class="relative h-[calc(100vh-4rem)] w-full overflow-hidden">
+    <img
+      src={`${base}images/hero.jpg`}
+      alt="メインビジュアル"
+      class="h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/30 flex flex-col items-center justify-end pb-14 text-white">
+      <a
+        href={`${base}#gallery`}
+        class="px-6 py-3 rounded-full bg-white/90 text-neutral-900 text-sm font-medium hover:bg-white transition"
+      >
+        作品を見る ↓
       </a>
     </div>
-  </div>
+  </section>
 
-  <div>
-    <div class="text-3xl w-full font-bold mb-2">My last projects {"</>"}</div>
-  </div>
+  <!-- 2. 作品ギャラリー（横3 × 縦4） -->
+  <!-- 2. 作品ギャラリー（横3 × 縦4 / 横長比率 4:3） -->
+  <section id="gallery" class="max-w-6xl mx-auto px-4 pt-20 scroll-mt-20">
+    <h2 class="text-xl font-semibold mb-6">Gallery</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      {galleryImages.map((item) => (
+        <div class="aspect-[4/3] overflow-hidden rounded-lg bg-base-200">
+          <img
+            src={item.src}
+            alt={item.alt}
+            loading="lazy"
+            class="h-full w-full object-cover hover:scale-[1.02] transition duration-300"
+          />
+        </div>
+      ))}
+    </div>
+  </section>
 
-  <HorizontalCard
-    title="Demo Project 1"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-    badge="NEW"
-  />
-  <div class="divider my-0"></div>
-  <HorizontalCard
-    title="Demo Project 2"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-  />
-  <div class="divider my-0"></div>
-  <HorizontalCard
-    title="Demo Project 3"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-    badge="FOSS"
-  />
+  <!-- 3. ピックアップ（ヒーローより小さめの1枚 + 糸・編み方などの簡単説明） -->
+  <section id="pickup" class="max-w-4xl mx-auto px-4 pt-24 scroll-mt-20">
+    <h2 class="text-xl font-semibold mb-6">Pickup</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center rounded-xl border border-base-300 p-5 bg-base-100">
+      <img
+        src={`${base}images/pickup.jpg`}
+        alt="ピックアップ作品"
+        loading="lazy"
+        class="w-full max-h-72 object-cover rounded-lg bg-base-200"
+      />
+      <div class="space-y-2 text-sm leading-relaxed">
+        <h3 class="text-base font-semibold">ケーブルとガーターの組み合わせプルオーバー</h3>
+        <p><span class="font-medium">使用糸：</span>シェットランドウール（中細〜並太）</p>
+        <p>
+          <span class="font-medium">編み方・ポイント：</span>
+          輪編みベース＋肩はぎ。交差部分の締め付けを抑えるため、裏目側のテンションを少し緩めに設定しています。
+        </p>
+      </div>
+    </div>
+  </section>
 
-  <div>
-    <div class="text-3xl w-full font-bold mb-5 mt-10">Latest from blog</div>
-  </div>
+  <!-- 4. ワーク・途中経過（横3枚 / クリックでポップアップ拡大＋説明表示） -->
+  <section id="wip" class="max-w-6xl mx-auto px-4 pt-24 scroll-mt-20">
+    <h2 class="text-xl font-semibold mb-6">Work in Progress</h2>
 
-  {
-    last_posts.map((post) => (
-      <>
-        <HorizontalCard
-          title={post.data.title}
-          img={post.data.heroImage}
-          desc={post.data.description}
-          url={"/blog/" + createSlug(post.data.title, post.slug)}
-          target="_self"
-          badge={post.data.badge}
-        />
-        <div class="divider my-0" />
-      </>
-    ))
-  }
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {wipItems.map((wip, idx) => (
+        <button
+          type="button"
+          data-wip-open={`wip-modal-${idx}`}
+          class="group text-left rounded-lg border border-base-300 overflow-hidden bg-base-100 hover:border-base-content/40 transition cursor-pointer"
+        >
+          <div class="aspect-square w-full overflow-hidden bg-base-200">
+            <img
+              src={wip.src}
+              alt={wip.title}
+              loading="lazy"
+              class="h-full w-full object-cover group-hover:scale-[1.02] transition duration-300"
+            />
+          </div>
+          <div class="p-4 flex items-center justify-between gap-2">
+            <span class="font-medium text-sm">{wip.title}</span>
+            <span class="text-xs opacity-60 shrink-0">拡大して見る</span>
+          </div>
+        </button>
+      ))}
+    </div>
+
+    <!-- ポップアップ用 dialog -->
+    {wipItems.map((wip, idx) => (
+      <dialog
+        id={`wip-modal-${idx}`}
+        class="wip-dialog m-auto max-w-2xl w-[calc(100%-2rem)] rounded-xl bg-base-100 text-base-content p-0 shadow-2xl border border-base-300 backdrop:bg-black/70"
+      >
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-base sm:text-lg font-semibold">{wip.title}</h3>
+            <button
+              type="button"
+              data-wip-close
+              aria-label="閉じる"
+              class="px-2.5 py-1 text-sm rounded border border-base-300 hover:bg-base-200 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="max-h-[65vh] overflow-hidden rounded-lg bg-base-200 flex items-center justify-center">
+            <img
+              src={wip.src}
+              alt={wip.title}
+              class="max-h-[65vh] w-auto object-contain"
+            />
+          </div>
+
+          <div class="space-y-1.5 text-sm leading-relaxed">
+            <p><span class="font-medium">使用糸・針：</span>{wip.yarn}</p>
+            <p class="opacity-90">{wip.note}</p>
+          </div>
+        </div>
+      </dialog>
+    ))}
+  </section>
+
+  <!-- 5. 技術ブログ（アイキャッチ + 抜粋 → 記事詳細へ） -->
+  <!-- 5. 技術ブログ（アイキャッチ + 抜粋 → 記事詳細へ） -->
+  <section id="notes" class="max-w-5xl mx-auto px-4 pt-24 scroll-mt-20">
+    <h2 class="text-xl font-semibold mb-6">Technical Notes</h2>
+
+    <div class="space-y-6">
+      {posts.map((post: any) => {
+        const rawSlug = post.slug ?? String(post.id ?? "").replace(/\.[^/.]+$/, "");
+        const cleanSlug = String(rawSlug).replace(/^\/+|\/+$/g, "");
+        const postUrl = `${base}blog/${cleanSlug}/`;
+
+        const heroSrc = post.data.heroImage
+          ? String(post.data.heroImage).startsWith("/")
+            ? `${base}${String(post.data.heroImage).slice(1)}`
+            : String(post.data.heroImage)
+          : null;
+
+        return (
+          <article class="grid grid-cols-1 sm:grid-cols-3 gap-5 items-center rounded-xl border border-base-300 p-4 bg-base-100 hover:border-base-content/30 transition">
+            {heroSrc && (
+              <a
+                href={postUrl}
+                class="block overflow-hidden rounded-lg aspect-[16/10] bg-base-200"
+              >
+                <img
+                  src={heroSrc}
+                  alt={post.data.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </a>
+            )}
+
+            <div class={`${heroSrc ? "sm:col-span-2" : "sm:col-span-3"} space-y-2`}>
+              <h3 class="text-lg font-semibold">
+                <a href={postUrl} class="hover:underline">
+                  {post.data.title}
+                </a>
+              </h3>
+              {post.data.description && (
+                <p class="text-sm opacity-80 line-clamp-2 leading-relaxed">
+                  {post.data.description}
+                </p>
+              )}
+              <a
+                href={postUrl}
+                class="inline-block text-xs font-medium underline pt-1"
+              >
+                技術解説を読む →
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll("[data-wip-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-wip-open");
+      const dialog = id ? document.getElementById(id) : null;
+      if (dialog instanceof HTMLDialogElement) {
+        dialog.showModal();
+      }
+    });
+  });
+
+  document.querySelectorAll(".wip-dialog").forEach((dialog) => {
+    if (!(dialog instanceof HTMLDialogElement)) return;
+
+    dialog.querySelector("[data-wip-close]")?.addEventListener("click", () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener("click", (e) => {
+      const rect = dialog.getBoundingClientRect();
+      const clickedOutside =
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom;
+      if (clickedOutside) {
+        dialog.close();
+      }
+    });
+  });
+</script>
