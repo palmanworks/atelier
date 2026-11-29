@@ -1,8 +1,9 @@
 ---
 title: "スワッチから始める編地設計：組織の挙動とゲージ計算・糸特性のすり合わせ"
 description: "ニットデザインで扱う組織特性と糸の撚り・収縮を踏まえ、実測ゲージから目数・段数を組み立てる手順と技術メモをまとめます。"
-pubDate: 2026-11-23
-heroImage: "/images/blog/tech-01.jpg"
+pubDate: 2026-11-29
+heroImage: "/images/blog/tech01.jpg"
+#heroImage: "/tech01.jpg"
 tags: ["knit-tech", "gauge", "stitch-structure", "yarn"]
 ---
 
